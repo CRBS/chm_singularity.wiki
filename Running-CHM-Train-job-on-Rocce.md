@@ -14,6 +14,8 @@ The above command has lots of flags. Here is a breakdown:
 * **-q** Specifies the queue. On rocce just use **all.q**
 * **-N** Specifies name of job which is visible when running **qstat**
 * **-l** This flag lets caller define the type of resource the job can run on values passed to this flag follow the **resource=value** format
- * * **h_rt** Specifies amount of time in seconds job is allowed to run
- * * **mem_free** Specifies amount of required free memory needed on compute node
- * * **h_vmem** Specifies amount of virtual memory that needed on compute node
+ * **h_rt** Specifies amount of time in seconds job is allowed to run
+ * **mem_free** Specifies amount of required free memory needed on compute node
+ * **h_vmem** Specifies amount of virtual memory that needed on compute node
+* **-o** Specifies file path to write standard out output.The \$JOB_ID is replaced by the ID of the job.
+* **-e** Specifies file path to write standard error output. The \$JOB_ID is replaced by the ID of the job. 
