@@ -64,3 +64,7 @@ To run a [CHM][chm] Train training data must be setup according to instructions 
 ```
 
 The above will run [CHM][chm] Train on training data in **images/** and **labels/** directories putting the results in the directory specified with **-m** flag. In the above case **./trainedmodel** which will be created if it does not exist. The **-S** flag (must be capitalized) specifies the number os Stages and **-L** flag (must also be capitalized) specifies the number of Levels. The first argument **train** tells the image to run [CHM][chm] Train.
+
+### Running jobs on various clusters
+
+[Running CHM Train job on Rocce cluster](Running-CHM-Train-job-on-Rocce)
