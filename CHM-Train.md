@@ -1,0 +1,1 @@
+This pages describes how to run CHM Train to train a CHM model
