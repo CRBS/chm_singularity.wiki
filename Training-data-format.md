@@ -18,20 +18,20 @@ The second image is known as the **"label"** (8-bit binary ie values 0 or 1) and
 
 Below is a picture of an **Image** and a **Label** and the two overlayed together.  In the **Label** the areas in **white** are areas with value 1 which denote the mask or areas that [CHM][chm] should learn to segment.  
 
-[[Image(training_example29.png)]]
+![Schematic of how training and label images are linked](images/training_example29.png)
 
 ### Image Format
 
 This image should be an 8-bit grayscale [PNG file][png] 
 
-[[Image(exampleimage.png)]]
+![Example of 8-bit grayscale png](images/exampleimage.png)
 
 ### Label Format
 
 The label should be an 8-bit grayscale [PNG file][png] with the added restriction that values in the file can only be **0** for non features and **1** for regions [CHM][chm] should train on.  
 
 **NOTE:**  Image below may appear black which isn't surprising cause the labels have a value of 1
-[[Image(examplelabel.png)]]
+![Example of 8-bit binary label image](images/examplelabel.png)
 
 ### Directory structure of Training Dataset
 
@@ -39,5 +39,5 @@ The label should be an 8-bit grayscale [PNG file][png] with the added restrictio
 
 Here is a graphic showing the desired structure:
 
-[[Image(training_data_directory_structure.png)]]
+![Structure of images and labels directory and files](images/training_data_directory_structure.png)
 
