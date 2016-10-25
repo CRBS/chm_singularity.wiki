@@ -63,4 +63,4 @@ To run a [CHM][chm] Train training data must be setup according to instructions 
 ./chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./trainedmodel
 ```
 
-The above will run [CHM][chm] Train on training data in **images/** and **labels/** directories putting the results in the directory specified with **-m** flag. In the above case **./trainedmodel** which will be created if it does not exist. The **-S** flag (must be capitalized) specifies the number os Stages and **-L** flag (must also be capitalized) specifies the number of Levels. 
+The above will run [CHM][chm] Train on training data in **images/** and **labels/** directories putting the results in the directory specified with **-m** flag. In the above case **./trainedmodel** which will be created if it does not exist. The **-S** flag (must be capitalized) specifies the number os Stages and **-L** flag (must also be capitalized) specifies the number of Levels. The first argument **train** tells the image to run [CHM][chm] Train.
