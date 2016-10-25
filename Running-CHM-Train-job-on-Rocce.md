@@ -9,12 +9,17 @@ ssh rocce.ucsd.edu
 qsub -cwd -q all.q -b y bash -c './chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel'
 ```
 
+The actual command **./chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel** is run under **bash -c** so the environment variables such as **JOB_ID** are set by SGE.
+
+
 Complex version:
 
 ```Bash
 qsub -cwd -q all.q -N mytrainjob -l h_rt=259200 -l mem_free=90G -l h_vmem=128G -b y -o mytrainjob.o.\$JOB_ID -e mytrainjob.e.\$JOB_ID bash -c './chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel'
 ```
-The above command has lots of flags. Here is a breakdown:
+The above command has lots of flags. 
+
+Here is a breakdown:
 
 * **-q** Specifies the queue. On rocce just use **all.q**
 * **-N** Specifies name of job which is visible when running **qstat**
