@@ -6,5 +6,14 @@ This page provides an example on how to run [CHM][chm] Train on the [Rocce][rocc
 ```Bash
 ssh rocce.ucsd.edu
 cd /data/foo
-qsub -cwd -q all.q -N mytrainjob -l h_rt=259200,mem_free=90G,h_vmem=128G -b y -o mytrainjob.o.\$JOB_ID -e mytrainjob.e.\$JOB_ID bash -c './chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel'
+qsub -cwd -q all.q -N mytrainjob -l h_rt=259200 -l mem_free=90G -l h_vmem=128G -b y -o mytrainjob.o.\$JOB_ID -e mytrainjob.e.\$JOB_ID bash -c './chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel'
 ```
+
+The above command has lots of flags. Here is a breakdown:
+
+* **-q** Specifies the queue. On rocce just use **all.q**
+* **-N** Specifies name of job which is visible when running **qstat**
+* **-l** This flag lets caller define the type of resource the job can run on values passed to this flag follow the **resource=value** format
+* * **h_rt** Specifies amount of time in seconds job is allowed to run
+* * **mem_free** Specifies amount of required free memory needed on compute node
+* * **h_vmem** Specifies amount of virtual memory that needed on compute node
