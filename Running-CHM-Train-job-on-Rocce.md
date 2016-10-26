@@ -6,16 +6,16 @@ This page provides an example on how to run [CHM][chm] Train on the [Rocce][rocc
 Simple version:
 ```Bash
 ssh rocce.ucsd.edu
-qsub -cwd -q all.q -b y bash -c '"./chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel"'
+qsub -cwd -q all.q -b y bash -c '"./chm-0.1.0.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel"'
 ```
 
-The actual command **./chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel** is run under **bash -c** so the environment variables such as **JOB_ID** are set by SGE. Also in the above command, standard out will be written to **bash.o\#\#** and standard error will be written to **bash.e\#\#** where **\#\#** is set to the ID of the job.
+The actual command **./chm-0.1.0.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel** is run under **bash -c** so the environment variables such as **JOB_ID** are set by SGE. Also in the above command, standard out will be written to **bash.o\#\#** and standard error will be written to **bash.e\#\#** where **\#\#** is set to the ID of the job.
 
 
 Complex version:
 
 ```Bash
-qsub -cwd -q all.q -N mytrainjob -l h_rt=259200 -l mem_free=90G -l h_vmem=128G -b y -o mytrainjob.o.\$JOB_ID -e mytrainjob.e.\$JOB_ID bash -c '"./chm-0.1.0.img train ./images ./labels -S 2 -L 2 -m ./mytrainjobmodel"'
+qsub -cwd -q all.q -N mytrainjob -l h_rt=259200 -l mem_free=90G -l h_vmem=128G -b y -o mytrainjob.o.\$JOB_ID -e mytrainjob.e.\$JOB_ID bash -c '"./chm-0.1.0.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel"'
 ```
 The above command has lots of flags. 
 
