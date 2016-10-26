@@ -4,20 +4,26 @@
 
 This page provides an example on how to run [CHM][chm] Train on the [Comet][comet] cluster
 
-In the simple version below be sure to replace **\<ACCOUNT\>** with your account (found via **show_accounts** command) and replace **\<PATH TO IMG\>** with the full path to **chm-0.1.0-img** file on [Comet][comet]. Finally replace **\<CURDIR\>** with the directory where job and its outputs will run and myjob.sh script is located.
+In the simple version below be sure to replace **\<ACCOUNT\>** with your account (found via **show_accounts** command) and replace **\<PATH TO IMG\>** with the full path to **chm-0.1.0-img** file on [Comet][comet]. Finally replace **\<CURDIR\>** with the directory where job and its outputs will run and **cjob.sh** script is located.
 
-Example:
+```Bash
+
+```
 
 ```Bash
 ssh comet.sdsc.edu
 module load singularity
-echo -e '#!/bin/bash\n\n' > myjob.sh 
-echo -e '#PBS -w <CURDIR>\n#PBS -q normal\n#PBS -l nodes=1:ppn=16:native:noflash\n' >> myjob.sh
-echo -e '#PBS -l walltime=10:00\n#PBS -A <ACCOUNT>\n#PBS -m n\n#PBS -V\n\n' >> myjob.sh
-echo -e 'cd <CURDIR>' >> myjob.sh
-echo '<PATH TO IMG>/chm-0.1.0.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel' >> myjob.sh
+echo -e '#!/bin/sh\n\n' > cjob.sh
+echo -e '#SBATCH -D <CURDIR>\n' >> cjob.sh
+echo -e '#SBATCH -A <ACCOUNT>' >> cjob.sh
+echo -e '#SBATCH -p compute' >> cjob.sh
+echo -e '#SBATCH -t 00:10:00' >> cjob.sh
+echo -e '#SBATCH --nodes=1' >> cjob.sh
+echo -e '#SBATCH --export=SLURM_UMASK=0022' >> cjob.sh
+echo -e 'cd <CURDIR>' >> cjob.sh
+echo '<PATH TO IMG>/chm-0.1.0.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel' >> cjob.sh
 # Be sure to edit myjob.sh and replacing <CURDIR>, <ACCOUNT>, and <PATH TO IMG>
 # with correct values
-chmod a+x myjob.sh
-qsub myjob.sh
+chmod a+x cjob.sh
+sbatch cjob.sh
 ```
