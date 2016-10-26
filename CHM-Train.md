@@ -68,3 +68,8 @@ The above will run [CHM][chm] Train on training data in **images/** and **labels
 ### Running jobs on various clusters
 
 [Running CHM Train job on Rocce cluster](Running-CHM-Train-job-on-Rocce)
+
+[Running CHM Train job on Gordon cluster](Running-CHM-Train-job-on-Gordon)
+
+[Running CHM Train job on Comet cluster](Running-CHM-Train-job-on-Comet)
+
