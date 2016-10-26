@@ -9,7 +9,8 @@ Simple version:
 ```Bash
 ssh gordon.sdsc.edu
 module load singularity
-echo -e '#!/bin/bash\n\n#PBS -q normal\n#PBS -l nodes=1:ppn=16:native:noflash\n' > myjob.sh
+echo -e '#!/bin/bash\n\n' > myjob.sh 
+echo -e '#PBS -w <CURDIR>\n#PBS -q normal\n#PBS -l nodes=1:ppn=16:native:noflash\n' >> myjob.sh
 echo -e '#PBS -l walltime=10:00\n#PBS -A <ACCOUNT>\n#PBS -m n\n#PBS -V\n\n' >> myjob.sh
 echo -e 'cd <CURDIR>' >> myjob.sh
 echo '<PATH TO IMG>/chm-0.1.0.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel' >> myjob.sh
