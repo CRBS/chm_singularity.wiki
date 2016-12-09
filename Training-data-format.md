@@ -1,12 +1,13 @@
 [supervised]: https://en.wikipedia.org/wiki/Supervised_learning
 [chm]: https://www.sci.utah.edu/software/chm.html
 [png]: https://en.wikipedia.org/wiki/Portable_Network_Graphics
+[segmentation]: https://en.wikipedia.org/wiki/Image_segmentation
 
 This page describes the expected format of the training data which is used as input for training [CHM][chm].
 
 ## CHM Training Input Data Format
 
-[CHM][chm] is a [supervised learning][supervised] algorithm which needs to be "taught" how to segment the desired features.  To "teach" [CHM][chm] what to segment training examples must be passed to [CHM][chm] Train.
+[CHM][chm] is a [supervised learning][supervised] algorithm which needs to be "**taught**" how to [segment][segmentation] the desired features.  To "teach" [CHM][chm] what to [segment][segmentation] training examples must be passed to [CHM][chm] Train.
 
 ## Training Example
 
