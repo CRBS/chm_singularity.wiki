@@ -12,7 +12,7 @@ In the simple version below be sure to replace **\<ACCOUNT\>** with your account
 
 ```Bash
 ssh comet.sdsc.edu
-module load singularity
+
 echo -e '#!/bin/sh\n\n' > cjob.sh
 echo -e '#SBATCH -D <CURDIR>\n' >> cjob.sh
 echo -e '#SBATCH -A <ACCOUNT>' >> cjob.sh
@@ -20,6 +20,7 @@ echo -e '#SBATCH -p compute' >> cjob.sh
 echo -e '#SBATCH -t 00:10:00' >> cjob.sh
 echo -e '#SBATCH --nodes=1' >> cjob.sh
 echo -e '#SBATCH --export=SLURM_UMASK=0022' >> cjob.sh
+echo -e 'module load singularity/2.2' >> cjob.sh
 echo -e 'cd <CURDIR>' >> cjob.sh
 echo '<PATH TO IMG>/chm.img train ./images ./labels -S 2 -L 1 -m ./mytrainjobmodel' >> cjob.sh
 # Be sure to edit myjob.sh and replacing <CURDIR>, <ACCOUNT>, and <PATH TO IMG>
