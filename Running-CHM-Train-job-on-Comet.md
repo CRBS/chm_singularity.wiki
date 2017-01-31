@@ -6,7 +6,7 @@ This page provides an example on how to run [CHM][chm] Train on the [Comet][come
 
 In the simple version below be sure to replace **\<ACCOUNT\>** with your account (found via **show_accounts** command) and replace **\<PATH TO IMG\>** with the full path to **chm.img** file on [Comet][comet]. Finally replace **\<CURDIR\>** with the directory where job and its outputs will run and **cjob.sh** script is located.
 
-Write the following to a **cjob.sh** script file:
+Connect to [Comet][comet] and write the following to a **cjob.sh** script file:
 
 ```Bash
 
